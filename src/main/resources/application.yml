@@ -1,9 +1,17 @@
 server:
+  address: ${CREDORA_MCP_ADDRESS:127.0.0.1}
   port: 8081
 
 spring:
   application:
     name: credora-mcp-server
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${JWT_PUBLIC_KEY:file:${user.home}/.config/credora/public.pem}
+          audiences:
+            - credora-mcp-server
 
   ai:
     mcp:
@@ -27,5 +35,8 @@ spring:
           completion: false
 
 credora:
+  security:
+    issuer: ${JWT_ISSUER:credora-core}
+
   core:
     base-url: ${CREDORA_CORE_URL:http://localhost:8080}
